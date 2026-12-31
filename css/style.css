@@ -99,29 +99,25 @@ h3{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
 
 /* Research. Four panels on one pinned screen; --o runs 0 to 1 as each one opens. */
 .see{background:var(--disc)}
-.see{height:calc(100vh + 185vh);height:calc(100svh + 185svh)}
+.see{height:calc(100vh + 140vh);height:calc(100svh + 140svh)}
 .see-stage{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;overflow:clip}
 .see h2{padding:92px var(--gut) clamp(20px,3.4vh,36px);padding:92px var(--gut) clamp(20px,3.4svh,36px)}
 .panels{--c:7.6vw;flex:1;display:flex;min-height:0}
-.panel{--d:clamp(0,(var(--o) - .4)/.55,1);position:relative;flex:0 0 calc(var(--c) + var(--o)*(100% - 5*var(--c)));overflow:clip}
+.panel{--d:clamp(0,(var(--o) - .4)/.55,1);position:relative;flex:0 0 calc(var(--c) + var(--o)*(100% - 4*var(--c)));overflow:clip}
 .ml{background:var(--green-deep);color:var(--on-dark)}
 .deep{background:var(--green-mid);color:var(--on-dark)}
-.pulse{background:var(--sage)}
 .vision{background:var(--mist)}
 .code{background:var(--paper)}
 .field{position:absolute;top:0;left:0;pointer-events:none}
 .art{position:absolute;top:47%;left:calc(50% + var(--o)*22%);height:min(72%,32vw);aspect-ratio:1;overflow:visible;transform:translate(-50%,-50%) scale(calc(.8 + var(--o)*.2)) rotate(calc((1 - var(--o))*-14deg))}
-.pulse-art{transform:translate(-50%,-50%) scale(calc(.8 + var(--o)*.2))}
 .art svg{width:100%;height:100%;overflow:visible}
 .art canvas{position:absolute;inset:-25%;width:150%;height:150%;pointer-events:none}
 .art.is-live svg{visibility:hidden}
 .draw{stroke:var(--on-dark);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--d));opacity:min(1,calc(var(--d)*20))}
 .draw.late{--d2:clamp(0,(var(--d) - .4)/.6,1);stroke-dashoffset:calc(1 - var(--d2));opacity:min(1,calc(var(--d2)*20))}
 .ml .draw,.deep .draw,.vision .draw,.code .draw{stroke:var(--gold)}
-.pulse .draw{stroke:var(--green)}
 .spot,.mark{opacity:clamp(0,(var(--d) - .6)*3,1)}
 .mark{stroke:var(--gold);stroke-width:4}
-.pulse .mark{stroke:var(--gold-deep)}
 .panel-text>*{--t:clamp(0,(var(--o) - var(--at))/.22,1);opacity:var(--t);transform:translateY(calc((1 - var(--t))*32px))}
 .panel-text>h3{--at:.6}.panel-text>p{--at:.68}
 .panel-text{position:absolute;left:var(--gut);top:46%;width:min(26vw,440px);transform:translateY(-50%)}
@@ -268,11 +264,10 @@ h3{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
   .hero-what{padding:24px 0 20px;font-size:18px}
   .hero-lead{font-size:29px}
 
-  .see{height:calc(100vh + 155vh);height:calc(100svh + 155svh)}
+  .see{height:calc(100vh + 117vh);height:calc(100svh + 117svh)}
   .see h2{padding:68px var(--gut) 16px;font-size:30px}
   .panels{--c:52px;flex-direction:column}
   .art{top:auto;bottom:16px;left:50%;height:min(55%,86vw);transform:translateX(-50%);opacity:var(--d)}
-  .pulse-art{transform:translateX(-50%)}
   .panel-text{top:22px;width:auto;right:var(--gut);transform:none}
   .panel h3{font-size:34px}
   .panel p{margin:12px 0 0;font-size:17px}
@@ -318,7 +313,7 @@ h3{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
 
   .see h2{padding:12px var(--gut) 10px;font-size:23px}
   .panels{--c:68px;flex-direction:row}
-  .art,.pulse-art{top:50%;bottom:auto;left:calc(50% + var(--o)*24%);height:min(74%,30vw);opacity:1;transform:translate(-50%,-50%) scale(calc(.8 + var(--o)*.2))}
+  .art{top:50%;bottom:auto;left:calc(50% + var(--o)*24%);height:min(74%,30vw);opacity:1;transform:translate(-50%,-50%) scale(calc(.8 + var(--o)*.2))}
   .panel-text{top:46%;right:auto;width:min(28vw,280px);transform:translateY(-50%)}
   .panel h3{font-size:25px}
   .panel p{margin:8px 0 0;font-size:15px;line-height:1.4}
@@ -332,7 +327,7 @@ h3{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.01em}
   .hero-role{margin-top:8px;font-size:14px}
   .hero-role p{margin-bottom:10px}
   .panels{--c:60px}
-  .art,.pulse-art{height:min(66%,24vw);left:calc(50% + var(--o)*27%)}
+  .art{height:min(66%,24vw);left:calc(50% + var(--o)*27%)}
   .panel-text{width:26vw}
   .panel h3{font-size:22px}
   .panel-tab{font-size:12.5px}

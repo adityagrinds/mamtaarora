@@ -8,7 +8,7 @@ The personal website of Dr. Mamta Arora, Associate Professor of Computer Science
 
 ## What is on the site
 
-- **Subjects:** five courses, each with a drawing made of particles that react to the pointer
+- **Subjects:** four courses, each with a drawing made of particles that react to the pointer
 - **Papers and patents:** 55 publications and 21 patent and design records, with search, sorting, a theme filter, a year chart and one-click citations
 - **Projects, talks and skills**
 - **Recognition:** a photo reel to swipe, drag or step through, with awards, training and career history

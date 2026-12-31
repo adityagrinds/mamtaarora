@@ -9,7 +9,7 @@ window.createParticles = async function (holder, kind) {
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
   const MARGIN = 0.25;                       // room around the drawing for particles to move into
-  const ORIGIN = { ml: [0.05, 0.7], vision: [0.51, 0.92], deep: [0.05, 0.5], pulse: [0, 0.6], code: [0.35, 0.5] }[kind];
+  const ORIGIN = { ml: [0.05, 0.7], vision: [0.51, 0.92], deep: [0.05, 0.5], code: [0.35, 0.5] }[kind];
   const DETAIL = '.draw,.spot,.mark';
 
   let size = 0, count = 0, groups = [], P = null, open = -1, running = false, visible = false, last = 0;
@@ -94,7 +94,7 @@ window.createParticles = async function (holder, kind) {
       return best;
     };
     const all = [
-      ...sample(body, px, kind === 'pulse' ? step * 0.8 : step, kind === 'pulse' ? null : detail).map(p => ({ p, detail: 0, c: nearest(p) })),
+      ...sample(body, px, step, detail).map(p => ({ p, detail: 0, c: nearest(p) })),
       ...sample(detail, px, step * 0.68).map(p => ({ p, detail: 1, c: nearest(p) }))
     ].sort((a, b) => a.detail - b.detail || a.c - b.c);
     count = all.length;
@@ -110,10 +110,10 @@ window.createParticles = async function (holder, kind) {
       if (dot >= 0) { P.nx[i] = dots[dot][0]; P.ny[i] = dots[dot][1]; }
       const a = Math.random() * Math.PI * 2, r = px * (0.08 + Math.random() * 0.34);
       P.sx[i] = Math.cos(a) * r; P.sy[i] = Math.sin(a) * r;
-      // Detail grows outward from where the drawing starts: first input, wrist, first beat.
+      // Detail grows outward from where the drawing starts: first input, wrist.
       P.wait[i] = Math.min(1, Math.hypot(p[0] / px - ORIGIN[0], p[1] / px - ORIGIN[1]) / 0.95) * 0.75 + Math.random() * 0.25;
       const g = groups[groups.length - 1];
-      if (!g || g.c !== c || g.detail !== isDetail) groups.push({ c, css: colours[c].css, frame: kind === 'pulse' && colours[c].rgb[0] > colours[c].rgb[2] + 40, detail: isDetail, from: i, to: i + 1, dot: (isDetail ? 0.6 : kind === 'pulse' ? 0.42 : 0.54) * step });
+      if (!g || g.c !== c || g.detail !== isDetail) groups.push({ c, css: colours[c].css, detail: isDetail, from: i, to: i + 1, dot: (isDetail ? 0.6 : 0.54) * step });
       else g.to = i + 1;
     });
     const dpr = Math.min(devicePixelRatio || 1, 2), full = px * (1 + MARGIN * 2);
@@ -167,9 +167,6 @@ window.createParticles = async function (holder, kind) {
               if (g.detail && u > 0.735) { if (live === 1 && (t % 1 > 0.55 || ((now - opened) / 1000) % 9 < 1.9)) continue; }
               else if (live === 1 && 0.27 + (((now - opened) / 1000) % 9 - line * 0.5) * 1.1 < u) continue;
             } else y += Math.sin(t * 1.2 + y / px * 5) * px * 0.006 * live, x += Math.sin(t * 1.2) * (u < 0.5 ? -1 : 1) * px * 0.01 * live;
-          } else if (kind === 'pulse') {
-            const near = Math.max(0, 1 - Math.abs(x - head) / (px * 0.11));
-            if (g.detail && !g.frame) { y -= near * near * px * 0.07 * live; s *= 1 + near * 0.7 * live; }
           } else {
             // The hand waves while a scan passes down it.
             const scan = Math.max(0, 1 - Math.abs(y / px - (t * 0.3) % 1.3) / 0.07);
@@ -305,10 +302,6 @@ window.createGround = function (panel, kind) {
         } else if (kind === 'deep') {
           // Activation spreading out from the network.
           v = clamp(Math.sin(Math.hypot(x0 - cx, y0 - cy) * 0.022 - t * 2.2) * 0.6 + 0.35);
-        } else if (kind === 'pulse') {
-          // A heartbeat travelling along every row.
-          const d = (((t * 0.26 - r * 0.018) % 1.2 + 1.2) % 1.2 - 0.1) * w - x0, beat = Math.exp(-((d / 34) ** 2)) - 0.4 * Math.exp(-(((d - 62) / 30) ** 2));
-          y -= beat * step * 0.8; v = 0.22 + Math.abs(beat) * 0.75;
         } else {
           // Lines of code being typed, then cleared.
           const len = 0.35 + noise(r, 3) * 0.6, at = (t * 0.16 + noise(r, 9)) % 1.5, u = x0 / w;
