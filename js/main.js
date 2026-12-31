@@ -28,7 +28,7 @@
     const y = scrollY;
     head.classList.toggle('solid', y > innerHeight * 0.5);
     if (Math.abs(y - last) > 6) {
-      head.classList.toggle('away', innerWidth <= 900 && y > last && y > 120 && !head.classList.contains('open'));
+      head.classList.toggle('away', (innerWidth <= 900 || innerHeight <= 500) && y > last && y > 120 && !head.classList.contains('open'));
       last = y;
     }
   }, { passive: true });
@@ -283,7 +283,7 @@
   })();
 
   /* Hero: names step apart on scroll */
-  gsap.matchMedia().add('(min-width: 901px)', () => {
+  gsap.matchMedia().add('(min-width: 1001px), (min-width: 901px) and (min-height: 501px)', () => {
     const [a, b] = $$('.hero-name span');
     const wide = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to(a, { xPercent: -45, ease: 'none', scrollTrigger: wide });
