@@ -2,7 +2,9 @@
 
 The personal website of Dr. Mamta Arora, Associate Professor of Computer Science & Technology at Manav Rachna University, Faridabad. It brings together the subjects she teaches, her publications and patents, projects, talks and awards.
 
-![Home page of the website, with Dr. Arora's portrait and name](docs/preview.jpg)
+[![Home page of the website, with Dr. Arora's portrait and name](docs/preview.jpg)](https://mamta-arora.vercel.app/)
+
+**Live site: <https://mamta-arora.vercel.app/>**
 
 ## What is on the site
 
@@ -12,7 +14,7 @@ The personal website of Dr. Mamta Arora, Associate Professor of Computer Science
 - **Recognition:** a photo reel to swipe, drag or step through, with awards, training and career history
 - **Contact:** email links with the subject already filled in
 
-It works on phones and laptops, and visitors who ask their device for reduced motion get a still version.
+The layout adapts to phones (upright and sideways), tablets, laptops and large monitors. Visitors who ask their device for reduced motion get a still version.
 
 ## Run it
 
@@ -45,6 +47,10 @@ A paper is one line in `js/data.js`:
 
 Use a theme key that already appears in that file. Citation counts were taken from Google Scholar in December 2026 and do not update by themselves.
 
+## Deployment
+
+The site is hosted on [Vercel](https://vercel.com). It is a static site, so it needs no framework preset, build command or environment variables: the repository root is served as it is.
+
 ## Files
 
 ```
@@ -56,6 +62,7 @@ js/particles.js     the particle drawings
 js/vendor/          GSAP, ScrollTrigger, SplitText, Lenis
 fonts/              Boska, Switzer
 images/             portrait and event photos
+docs/               preview image for this README
 ```
 
 ## Built with
